@@ -72,8 +72,87 @@ H2 Database (Persistent History Storage)
 
 - Java 21 or higher
 - Apache Maven
+- 
+## How This Spring Boot Project Was Generated
 
-### Steps
+This project was created using **Spring Initializr**, which is the official tool provided by Spring to generate Spring Boot projects.
+
+Spring Initializr helps in creating a ready-to-use project structure with the required dependencies.
+
+---
+
+### Step 1: Open Spring Initializr
+
+Open a browser and go to:
+
+https://start.spring.io
+
+---
+
+### Step 2: Select Project Configuration
+
+Choose the following options:
+
+- Project: **Maven**
+- Language: **Java**
+- Spring Boot: (default version)
+- Project Metadata:
+  - Group: `engine`
+  - Artifact: `digital-twin-api`
+  - Name: `digital-twin-api`
+  - Packaging: **Jar**
+  - Java Version: **21 or higher**
+
+---
+
+### Step 3: Select Dependencies
+
+Add the following dependencies:
+
+- **Spring Web**  
+  (for building REST APIs)
+
+- **Spring Data JPA**  
+  (for database interaction)
+
+- **H2 Database**  
+  (for in-memory / file-based database)
+
+These dependencies are required for:
+- REST API development
+- Database persistence
+- Data storage and retrieval
+
+---
+
+### Step 4: Generate the Project
+
+Click the **Generate** button.
+
+A ZIP file will be downloaded.
+
+---
+
+### Step 5: Extract and Open the Project
+
+1. Extract the downloaded ZIP file
+2. Open the project folder in an IDE (VS Code, IntelliJ, etc.)
+3. The generated project already contains:
+   - `pom.xml`
+   - `src/main/java`
+   - `src/main/resources`
+
+---
+
+### Step 6: Add Application Code
+
+After generating the base project:
+- Controllers were added for REST APIs
+- Core logic was implemented for digital twin management
+- Database entities and repositories were created
+- A simple web UI was added in `src/main/resources/static`
+
+### Steps 7
 
 mvn clean
 mvn spring-boot:run
