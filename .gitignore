@@ -1,0 +1,19 @@
+# Maven
+/target/
+
+# Compiled Java files
+*.class
+
+# Runtime event files
+*.events
+
+# Database files
+/data/
+/*.db
+
+# IDE files
+.idea/
+.vscode/
+
+# OS files
+.DS_Store

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Digital Twin Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #1976d2;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #125aa3;
+        }
+
+        pre {
+            background: #eee;
+            padding: 10px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Digital Twin Dashboard</h2>
+
+    <label>Twin ID</label>
+    <input id="twinId" placeholder="Paste Twin UUID here" />
+
+    <button onclick="getTwinState()">Get Twin State</button>
+
+    <pre id="output">Waiting for data...</pre>
+<canvas id="chart" width="400" height="200"></canvas>
+
+</div>
+
+<script>
+    let chart;
+
+    function getTwinState() {
+        const id = document.getElementById("twinId").value;
+        const output = document.getElementById("output");
+
+        if (!id) {
+            output.textContent = "Please enter a Twin ID";
+            return;
+        }
+
+        fetch(`http://localhost:8080/api/twin/${id}`)
+            .then(res => res.json())
+            .then(data => {
+                output.textContent = JSON.stringify(data, null, 2);
+            });
+
+        fetch(`http://localhost:8080/api/twin/${id}/history`)
+            .then(res => res.json())
+            .then(history => drawChart(history));
+    }
+
+    function drawChart(history) {
+        const labels = history.map(h => new Date(h.time).toLocaleTimeString());
+        const values = history.map(h => h.data.temperature || 0);
+
+        const ctx = document.getElementById("chart").getContext("2d");
+
+        if (chart) chart.destroy();
+
+        chart = new Chart(ctx, {
+            type: "line",
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: "Temperature",
+                    data: values,
+                    borderColor: "blue",
+                    fill: false
+                }]
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
